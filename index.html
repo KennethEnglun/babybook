@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>育兒書專區｜高評價育兒書推介</title>
-<meta name="description" content="精選高評價育兒書：書目資料、公開評分、內容簡介、章節大綱，以及書中實用理論與實踐例子。">
+<meta name="description" content="精選高評價育兒書：書目資料、公開評分、核心主張、逐章導讀，以及每個實用理論的詳盡解說、實踐步驟、情境例子與示範對白。">
 <style>
   :root{
     --bg:#faf6ef; --card:#ffffff; --ink:#2b2620; --muted:#7a6f61;
@@ -42,23 +42,35 @@
   .meta{color:var(--muted);font-size:.88rem}
   .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:.4rem}
   .chip{background:var(--chip);border-radius:999px;padding:.12rem .6rem;font-size:.8rem}
+  .chip.deep{background:var(--accent);color:#fff;font-weight:700}
   .empty,.error{text-align:center;color:var(--muted);padding:3rem 1rem}
-  dialog{border:none;border-radius:16px;padding:0;max-width:min(760px,94vw);width:100%;max-height:92vh;background:var(--card);color:var(--ink)}
+  dialog{border:none;border-radius:16px;padding:0;max-width:min(880px,96vw);width:100%;max-height:94vh;background:var(--card);color:var(--ink)}
   dialog::backdrop{background:rgba(43,32,20,.5)}
-  .detail{overflow-y:auto;max-height:92vh;padding:1.6rem clamp(1.1rem,4vw,2.2rem) 2rem;position:relative}
-  .close{position:sticky;top:0;float:right;border:1px solid var(--line);background:var(--card);border-radius:999px;width:2.4rem;height:2.4rem;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+  .detail{overflow-y:auto;overflow-x:hidden;max-height:94vh;padding:1.6rem clamp(1.1rem,4vw,2.4rem) 2.4rem;position:relative;line-height:1.75;overflow-wrap:break-word}
+  .close{position:sticky;top:0;float:right;z-index:5;border:1px solid var(--line);background:var(--card);border-radius:999px;width:2.4rem;height:2.4rem;font-size:1.1rem;cursor:pointer;color:var(--ink)}
   .detail h2{margin:.2rem 3rem .3rem 0;font-size:1.55rem;line-height:1.4}
-  .detail h3{margin:1.6rem 0 .6rem;font-size:1.12rem;border-left:4px solid var(--accent);padding-left:.55rem}
+  .detail h3{margin:2rem 0 .7rem;font-size:1.18rem;border-left:4px solid var(--accent);padding-left:.55rem;scroll-margin-top:4.2rem}
+  .detail h5{margin:1rem 0 .35rem;font-size:.98rem;color:var(--accent)}
+  .detail p{margin:.55rem 0}
+  .section-nav{clear:both;position:sticky;top:.4rem;z-index:4;display:flex;flex-wrap:wrap;gap:.4rem;background:var(--card);padding:.55rem 3rem .55rem 0;margin:1rem 0 .4rem;border-bottom:1px solid var(--line)}
+  .section-nav a{background:var(--chip);color:var(--ink);text-decoration:none;border-radius:999px;padding:.18rem .7rem;font-size:.85rem;white-space:nowrap}
+  .section-nav a:hover{background:var(--accent-soft)}
+  details.fold{border:1px solid var(--line);border-radius:12px;margin:.6rem 0;background:var(--card)}
+  details.fold>summary{cursor:pointer;padding:.75rem 1rem;font-weight:700;line-height:1.5}
+  details.fold>summary:hover{color:var(--accent)}
+  details.fold .fold-body{padding:0 1rem 1rem}
+  .dialogue{background:#fff;border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:.55rem .85rem;margin:.45rem 0}
+  .caution{background:#fdf3e3;border:1px solid #ecd9ae;border-radius:12px;padding:.8rem 1rem}
+  .plan-step{margin:.8rem 0}
+  .plan-step strong{display:block}
   .detail .cover-wrap{float:left;width:150px;margin:0 1.2rem .8rem 0}
   .detail .cover,.detail .cover-fallback{border-radius:8px}
   .biblio{display:grid;grid-template-columns:auto 1fr;gap:.25rem .9rem;font-size:.95rem;margin:1rem 0}
   .biblio dt{color:var(--muted)}
   .biblio dd{margin:0}
-  .detail ol{padding-left:1.4rem;margin:.4rem 0}
-  .detail li{margin:.3rem 0}
-  .theory{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;margin:.7rem 0}
-  .theory h4{margin:0 0 .4rem;font-size:1.02rem}
-  .theory p{margin:.4rem 0}
+  .detail ol,.detail ul{padding-left:1.4rem;margin:.4rem 0}
+  .detail li{margin:.35rem 0}
+  .theory{background:var(--bg)}
   .theory .practice{background:var(--accent-soft);border-radius:8px;padding:.6rem .8rem}
   .theory .practice strong{color:var(--accent)}
   a{color:var(--accent)}
@@ -72,7 +84,7 @@
 <body>
 <header>
   <h1>育兒書專區</h1>
-  <p>精選高評價育兒書，附公開評分、內容簡介、章節大綱，以及書中實用理論與實踐例子，方便家長按需要選書。</p>
+  <p>精選高評價育兒書，附公開評分、核心主張、逐章導讀，以及每個實用理論的詳盡解說、實踐步驟、情境例子與示範對白，方便家長按需要選書和應用。</p>
   <div class="updated" id="updated"></div>
 </header>
 <main>
@@ -152,9 +164,10 @@ window.coverFallback = coverFallback;
 
 function cardHtml(b, idx) {
   var cover = coverHtml(b).replace('class="cover"', 'class="cover" data-idx="' + idx + '"');
-  var chips = (b.tags || []).map(function (t) {
-    return '<span class="chip">' + esc(t) + "</span>";
-  }).join("");
+  var chips = (b.deepDive ? '<span class="chip deep">詳盡解說</span>' : "") +
+    (b.tags || []).map(function (t) {
+      return '<span class="chip">' + esc(t) + "</span>";
+    }).join("");
   return '<button type="button" class="card" data-idx="' + idx + '">' + cover +
     '<span class="card-body">' +
     "<h2>" + esc(b.title) + "</h2>" +
@@ -197,22 +210,102 @@ function render() {
 function biblioRow(label, value) {
   return value ? "<dt>" + esc(label) + "</dt><dd>" + esc(value) + "</dd>" : "";
 }
+function paras(text) {
+  if (!text) return "";
+  return String(text).split(/\n{2,}/).map(function (p) {
+    return "<p>" + esc(p.trim()).replace(/\n/g, "<br>") + "</p>";
+  }).join("");
+}
+function listHtml(items, ordered) {
+  var lis = (items || []).filter(Boolean).map(function (i) {
+    return "<li>" + esc(i) + "</li>";
+  }).join("");
+  if (!lis) return "";
+  return ordered ? "<ol>" + lis + "</ol>" : "<ul>" + lis + "</ul>";
+}
+function subBlock(title, bodyHtml) {
+  return bodyHtml ? "<h5>" + esc(title) + "</h5>" + bodyHtml : "";
+}
+function theoryHtml(t, i) {
+  var body =
+    subBlock("詳盡解說", paras(t.explanation)) +
+    subBlock("背後原理", paras(t.whyItWorks)) +
+    subBlock("實踐步驟", listHtml(t.steps, true)) +
+    (t.example ? '<h5>完整情境例子</h5><div class="practice">' + paras(t.example) + "</div>" : "") +
+    subBlock("示範對白", (t.scripts || []).map(function (s) {
+      return '<div class="dialogue">' + esc(s) + "</div>";
+    }).join("")) +
+    subBlock("常見誤用與修正", listHtml(t.pitfalls, false)) +
+    subBlock("年齡調整", paras(t.ageGuide)) +
+    subBlock("小練習", paras(t.practice)) +
+    subBlock("見效跡象", paras(t.signs));
+  return '<details class="fold theory"' + (i === 0 ? " open" : "") + ">" +
+    "<summary>" + esc((i + 1) + ". " + (t.name || "實用理論")) + "</summary>" +
+    '<div class="fold-body">' + body + "</div></details>";
+}
 function detailHtml(b, idx) {
+  var dd = b.deepDive || {};
   var cover = coverHtml(b).replace('class="cover"', 'class="cover" data-idx="' + idx + '"');
-  var chips = (b.tags || []).map(function (t) {
-    return '<span class="chip">' + esc(t) + "</span>";
+  var chips = (b.deepDive ? '<span class="chip deep">詳盡解說</span>' : "") +
+    (b.tags || []).map(function (t) {
+      return '<span class="chip">' + esc(t) + "</span>";
+    }).join("");
+  var outline = listHtml(b.outline, true);
+  var theories = (b.theories || []).map(theoryHtml).join("");
+  var chapterGuide = (dd.chapterGuide || []).map(function (c, i) {
+    var body = paras(c.summary) +
+      subBlock("重點", listHtml(c.keyPoints, false));
+    return '<details class="fold"' + (i === 0 ? " open" : "") + ">" +
+      "<summary>" + esc(c.title || ("第 " + (i + 1) + " 章")) + "</summary>" +
+      '<div class="fold-body">' + body + "</div></details>";
   }).join("");
-  var outline = (b.outline || []).map(function (o) {
-    return "<li>" + esc(o) + "</li>";
+  var actionPlan = (dd.actionPlan || []).map(function (s, i) {
+    return '<li class="plan-step"><strong>' +
+      esc(s.title || ("第 " + (i + 1) + " 步")) + "</strong>" +
+      paras(s.detail) + "</li>";
   }).join("");
-  var theories = (b.theories || []).map(function (t) {
-    return '<div class="theory"><h4>' + esc(t.name || "") + "</h4>" +
-      (t.explanation ? "<p>" + esc(t.explanation) + "</p>" : "") +
-      (t.example ? '<p class="practice"><strong>實踐例子：</strong>' + esc(t.example) + "</p>" : "") +
-      "</div>";
+  var faqs = (dd.faqs || []).map(function (f) {
+    return '<details class="fold"><summary>' + esc(f.question || "") + "</summary>" +
+      '<div class="fold-body">' + paras(f.answer) + "</div></details>";
   }).join("");
   var source = (b.sourceUrl && /^https?:\/\//.test(b.sourceUrl))
     ? '<p><a href="' + esc(b.sourceUrl) + '" target="_blank" rel="noopener noreferrer">資料來源</a></p>' : "";
+
+  var sections = [];
+  function addSection(id, label, bodyHtml) {
+    if (bodyHtml) sections.push({ id: id, label: label, html: bodyHtml });
+  }
+  addSection("sec-summary", "內容簡介",
+    b.summary ? "<h3 id=\"sec-summary\">內容簡介</h3>" + paras(b.summary) : "");
+  addSection("sec-core", "核心主張",
+    dd.coreIdea ? "<h3 id=\"sec-core\">核心主張</h3>" + paras(dd.coreIdea) : "");
+  addSection("sec-who", "適合家長",
+    dd.whoFor ? "<h3 id=\"sec-who\">適合邊啲家長</h3>" + paras(dd.whoFor) : "");
+  addSection("sec-reading", "閱讀指南",
+    dd.readingGuide ? "<h3 id=\"sec-reading\">閱讀指南</h3>" + paras(dd.readingGuide) : "");
+  addSection("sec-outline", "章節大綱",
+    outline ? "<h3 id=\"sec-outline\">章節大綱</h3>" + outline : "");
+  addSection("sec-chapters", "逐章導讀",
+    chapterGuide ? "<h3 id=\"sec-chapters\">逐章導讀</h3>" + chapterGuide : "");
+  addSection("sec-theories", "理論詳盡解說",
+    theories ? "<h3 id=\"sec-theories\">實用理論詳盡解說與應用</h3>" +
+      "<p class=\"meta\">點按每個理論展開原理、實踐步驟、情境例子、示範對白、常見誤用、年齡調整、小練習與見效跡象。</p>" +
+      theories : "");
+  addSection("sec-plan", "實踐計劃",
+    actionPlan ? "<h3 id=\"sec-plan\">實踐計劃（" + (dd.actionPlan || []).length +
+      " 步）</h3><ol>" + actionPlan + "</ol>" : "");
+  addSection("sec-faq", "常見疑問",
+    faqs ? "<h3 id=\"sec-faq\">常見疑問</h3>" + faqs : "");
+  addSection("sec-cautions", "注意事項",
+    dd.cautions ? "<h3 id=\"sec-cautions\">注意事項</h3>" +
+      '<div class="caution">' + paras(dd.cautions) + "</div>" : "");
+
+  var nav = sections.length > 1
+    ? '<nav class="section-nav" aria-label="本書章節導航">' + sections.map(function (s) {
+        return '<a href="#' + s.id + '">' + esc(s.label) + "</a>";
+      }).join("") + "</nav>"
+    : "";
+
   return '<button type="button" class="close" id="closeBtn" aria-label="關閉">✕</button>' +
     '<div class="cover-wrap">' + cover + "</div>" +
     "<h2>" + esc(b.title) + "</h2>" +
@@ -229,9 +322,8 @@ function detailHtml(b, idx) {
     biblioRow("語言", b.language) +
     biblioRow("適合年齡", b.ageRange) +
     "</dl>" +
-    (b.summary ? "<h3>內容簡介</h3><p>" + esc(b.summary) + "</p>" : "") +
-    (outline ? "<h3>章節大綱</h3><ol>" + outline + "</ol>" : "") +
-    (theories ? "<h3>實用理論與實踐例子</h3>" + theories : "") +
+    nav +
+    sections.map(function (s) { return s.html; }).join("") +
     source;
 }
 

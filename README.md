@@ -1,9 +1,12 @@
 # 育兒書專區（公開版）
 
-Pang 育兒書專區的公開靜態網站，準備以 GitHub Pages 發佈（repo 名稱：`parenting-books`）。
+Pang 育兒書專區的公開靜態網站，以 GitHub Pages 發佈（repo：`KennethEnglun/babybook`）。
 內容為精選高評價育兒書：書目資料、公開評分及來源、類型標籤、適合年齡、內容簡介、
-章節大綱，以及書中實用理論與實踐例子。網站支援搜尋、按類型篩選及按評分排序，
-點按書籍可看詳情。純靜態頁面，無登入、無外部 CDN 依賴。
+章節大綱，以及詳盡解說——核心主張、適合家長、閱讀指南、逐章導讀、每個實用理論的
+原理／實踐步驟／完整情境例子／示範對白／常見誤用／年齡調整／小練習／見效跡象、
+實踐計劃、常見疑問與注意事項。網站支援搜尋、按類型篩選及按評分排序，
+點按書籍可看詳情，有「詳盡解說」標記的書已備完整深化內容。
+純靜態頁面，無登入、無外部 CDN 依賴。
 
 ## 私隱排除
 
@@ -49,7 +52,7 @@ Pang 育兒書專區的公開靜態網站，準備以 GitHub Pages 發佈（repo
    `python3 scripts/sanitize_books.py /tmp/raw_listbooks.json`
 4. 檢查腳本輸出的書本數目與封面數目，並刪除暫存的原始檔。
 5. 將更新後的 `data/books.json`（以及有需要時的 `index.html`）提交並推送到
-   GitHub Pages repo `parenting-books`。
+   GitHub Pages repo `KennethEnglun/babybook`。
 
 ## 本地預覽
 

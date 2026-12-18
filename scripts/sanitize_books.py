@@ -8,8 +8,9 @@ Usage:
 output_path defaults to data/books.json relative to the repo root
 (the parent directory of this script's folder).
 
-Privacy: an allowlist of public bibliographic fields is kept; every
-other key is dropped. Keys that look like private reading-state /
+Privacy: an allowlist of public bibliographic and deep-dive
+(詳盡解說) fields is kept; every other key is dropped. Keys that
+look like private reading-state /
 private rating / private notes fields are explicitly rejected even
 if they somehow match the allowlist. Cover URLs are kept only when
 they are plain public http(s) URLs (no signed/private/internal URLs).
@@ -56,6 +57,7 @@ PUBLIC_FIELDS = {
     "ageRange": ("ageRange", "age_range", "suitableAge", "suitable_age"),
     "summary": ("summary", "synopsis", "description"),
     "outline": ("outline", "chapters", "contents"),
+    "deepDive": ("deepDive", "deep_dive"),
     "theories": ("theories",),
     "coverUrl": ("coverUrl", "cover_url", "cover"),
     "sourceUrl": ("sourceUrl", "source_url"),
@@ -64,7 +66,52 @@ PUBLIC_FIELDS = {
 THEORY_FIELDS = {
     "name": ("name", "title"),
     "explanation": ("explanation", "description", "theory"),
-    "example": ("example", "practiceExample", "practice_example", "practice"),
+    "whyItWorks": ("whyItWorks", "why_it_works", "principle"),
+    "steps": ("steps", "practiceSteps", "practice_steps"),
+    "example": ("example", "practiceExample", "practice_example"),
+    "scripts": ("scripts", "sampleDialogue", "sample_dialogue", "dialogue"),
+    "pitfalls": ("pitfalls", "commonMisuse", "common_misuse", "misuse"),
+    "ageGuide": ("ageGuide", "age_guide", "ageAdjustments", "age_adjustments"),
+    "practice": ("practice", "smallExercise", "small_exercise", "exercise"),
+    "signs": ("signs", "signsWorking", "signs_working"),
+}
+THEORY_LIST_FIELDS = {"steps", "scripts", "pitfalls"}
+
+# Deep-dive (詳盡解說) book-level fields. String fields and list-of-object
+# fields are allowlisted separately; anything else inside deepDive is dropped.
+DEEP_DIVE_STRING_FIELDS = {
+    "coreIdea": ("coreIdea", "core_idea", "coreThesis", "core_thesis"),
+    "whoFor": ("whoFor", "who_for", "suitableParents", "suitable_parents"),
+    "readingGuide": ("readingGuide", "reading_guide"),
+    "cautions": ("cautions", "caution", "warnings"),
+}
+DEEP_DIVE_LIST_FIELDS = {
+    "chapterGuide": {
+        "names": ("chapterGuide", "chapter_guide"),
+        "item_string_fields": {
+            "title": ("title", "chapter", "name"),
+            "summary": ("summary", "description"),
+        },
+        "item_list_fields": {
+            "keyPoints": ("keyPoints", "key_points", "points"),
+        },
+    },
+    "actionPlan": {
+        "names": ("actionPlan", "action_plan", "practicePlan", "practice_plan"),
+        "item_string_fields": {
+            "title": ("title", "name", "step"),
+            "detail": ("detail", "description", "content"),
+        },
+        "item_list_fields": {},
+    },
+    "faqs": {
+        "names": ("faqs", "faq", "commonQuestions", "common_questions"),
+        "item_string_fields": {
+            "question": ("question", "q"),
+            "answer": ("answer", "a"),
+        },
+        "item_list_fields": {},
+    },
 }
 
 # Keys matching any of these patterns are private and always stripped.
@@ -263,19 +310,90 @@ def preserved_covers(out_path):
     return by_isbn, by_title
 
 
+def _pick_string(raw, names):
+    for name in names:
+        if name in raw and not PRIVATE_KEY_RE.search(name):
+            val = raw[name]
+            if isinstance(val, str):
+                return val.strip() or None
+            if val is not None:
+                return str(val)
+            return None
+    return None
+
+
 def sanitize_theory(raw):
     if not isinstance(raw, dict):
         return None
     out = {}
     for canonical, names in THEORY_FIELDS.items():
-        for name in names:
-            if name in raw and not PRIVATE_KEY_RE.search(name):
-                val = raw[name]
-                out[canonical] = val if isinstance(val, str) else (None if val is None else str(val))
-                break
-    if not any(out.get(k) for k in THEORY_FIELDS):
+        if canonical in THEORY_LIST_FIELDS:
+            value = []
+            for name in names:
+                if name in raw and not PRIVATE_KEY_RE.search(name):
+                    value = as_str_list(raw[name])
+                    break
+            if value:
+                out[canonical] = value
+        else:
+            value = _pick_string(raw, names)
+            if value:
+                out[canonical] = value
+    return out or None
+
+
+def sanitize_deep_dive(raw):
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except ValueError:
+            return None
+    if not isinstance(raw, dict):
         return None
-    return {k: out.get(k) for k in THEORY_FIELDS}
+    out = {}
+    for canonical, names in DEEP_DIVE_STRING_FIELDS.items():
+        value = _pick_string(raw, names)
+        if value:
+            out[canonical] = value
+    for canonical, spec in DEEP_DIVE_LIST_FIELDS.items():
+        items = None
+        for name in spec["names"]:
+            if name in raw and not PRIVATE_KEY_RE.search(name):
+                items = raw[name]
+                break
+        if isinstance(items, str):
+            try:
+                items = json.loads(items)
+            except ValueError:
+                items = []
+        cleaned = []
+        for item in items or []:
+            if isinstance(item, str):
+                if item.strip():
+                    cleaned.append({"title": item.strip()})
+                continue
+            if not isinstance(item, dict):
+                continue
+            entry = {}
+            for field, names in spec["item_string_fields"].items():
+                value = _pick_string(item, names)
+                if value:
+                    entry[field] = value
+            for field, names in spec["item_list_fields"].items():
+                for name in names:
+                    if name in item and not PRIVATE_KEY_RE.search(name):
+                        value = as_str_list(item[name])
+                        if value:
+                            entry[field] = value
+                        break
+            if entry:
+                cleaned.append(entry)
+        if cleaned:
+            out[canonical] = cleaned
+    # Keep a stable, readable field order in the output JSON.
+    order = ("coreIdea", "whoFor", "readingGuide", "chapterGuide",
+             "actionPlan", "faqs", "cautions")
+    return {k: out[k] for k in order if k in out} or None
 
 
 def sanitize_book(raw):
@@ -290,6 +408,8 @@ def sanitize_book(raw):
                 break
         if canonical in ("tags", "outline"):
             value = as_str_list(value)
+        elif canonical == "deepDive":
+            value = sanitize_deep_dive(value)
         elif canonical == "theories":
             items = value
             if isinstance(items, str):
