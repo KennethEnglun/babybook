@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>育兒書專區｜高評價育兒書推介</title>
+<meta name="description" content="精選高評價育兒書：書目資料、公開評分、內容簡介、章節大綱，以及書中實用理論與實踐例子。">
+<style>
+  :root{
+    --bg:#faf6ef; --card:#ffffff; --ink:#2b2620; --muted:#7a6f61;
+    --accent:#c96f2e; --accent-soft:#f7e8d8; --line:#eadfce;
+    --chip:#f3ead9; --shadow:0 2px 10px rgba(90,64,32,.08);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  header{padding:2.2rem 1rem 1.2rem;text-align:center}
+  header h1{margin:0;font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:.04em}
+  header p{margin:.5rem auto 0;color:var(--muted);max-width:36rem}
+  .updated{font-size:.85rem;color:var(--muted);margin-top:.6rem}
+  main{max-width:1100px;margin:0 auto;padding:0 1rem 3rem}
+  .controls{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 1.4rem}
+  .controls input[type="search"]{flex:2 1 220px}
+  .controls select{flex:1 1 150px}
+  .controls input,.controls select{padding:.65rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:1rem}
+  .controls input:focus,.controls select:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .count{color:var(--muted);font-size:.9rem;margin:0 0 .8rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;font:inherit;color:inherit;width:100%}
+  .card:hover{border-color:var(--accent)}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .cover{aspect-ratio:3/4;width:100%;object-fit:cover;display:block;background:var(--accent-soft)}
+  .cover-fallback{aspect-ratio:3/4;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;padding:1.2rem;text-align:center;background:linear-gradient(150deg,var(--accent-soft),#efe0c8)}
+  .cover-fallback .t{font-size:1.25rem;font-weight:700;line-height:1.45}
+  .cover-fallback .a{color:var(--muted);font-size:.9rem}
+  .card-body{padding:.9rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+  .card h2{margin:0;font-size:1.08rem;line-height:1.45}
+  .subtitle{color:var(--muted);font-size:.88rem}
+  .author{font-size:.92rem}
+  .rating{color:var(--accent);font-weight:700}
+  .rating .src{color:var(--muted);font-weight:400;font-size:.85rem}
+  .meta{color:var(--muted);font-size:.88rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:.4rem}
+  .chip{background:var(--chip);border-radius:999px;padding:.12rem .6rem;font-size:.8rem}
+  .empty,.error{text-align:center;color:var(--muted);padding:3rem 1rem}
+  dialog{border:none;border-radius:16px;padding:0;max-width:min(760px,94vw);width:100%;max-height:92vh;background:var(--card);color:var(--ink)}
+  dialog::backdrop{background:rgba(43,32,20,.5)}
+  .detail{overflow-y:auto;max-height:92vh;padding:1.6rem clamp(1.1rem,4vw,2.2rem) 2rem;position:relative}
+  .close{position:sticky;top:0;float:right;border:1px solid var(--line);background:var(--card);border-radius:999px;width:2.4rem;height:2.4rem;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+  .detail h2{margin:.2rem 3rem .3rem 0;font-size:1.55rem;line-height:1.4}
+  .detail h3{margin:1.6rem 0 .6rem;font-size:1.12rem;border-left:4px solid var(--accent);padding-left:.55rem}
+  .detail .cover-wrap{float:left;width:150px;margin:0 1.2rem .8rem 0}
+  .detail .cover,.detail .cover-fallback{border-radius:8px}
+  .biblio{display:grid;grid-template-columns:auto 1fr;gap:.25rem .9rem;font-size:.95rem;margin:1rem 0}
+  .biblio dt{color:var(--muted)}
+  .biblio dd{margin:0}
+  .detail ol{padding-left:1.4rem;margin:.4rem 0}
+  .detail li{margin:.3rem 0}
+  .theory{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;margin:.7rem 0}
+  .theory h4{margin:0 0 .4rem;font-size:1.02rem}
+  .theory p{margin:.4rem 0}
+  .theory .practice{background:var(--accent-soft);border-radius:8px;padding:.6rem .8rem}
+  .theory .practice strong{color:var(--accent)}
+  a{color:var(--accent)}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 1rem 2.5rem}
+  @media (max-width:560px){
+    .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+    .detail .cover-wrap{float:none;width:130px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>育兒書專區</h1>
+  <p>精選高評價育兒書，附公開評分、內容簡介、章節大綱，以及書中實用理論與實踐例子，方便家長按需要選書。</p>
+  <div class="updated" id="updated"></div>
+</header>
+<main>
+  <div class="controls">
+    <input type="search" id="search" placeholder="搜尋書名、作者、標籤…" aria-label="搜尋">
+    <select id="tagFilter" aria-label="按類型篩選"><option value="">全部類型</option></select>
+    <select id="sort" aria-label="排序方式">
+      <option value="rating-desc" selected>評分：高至低</option>
+      <option value="rating-asc">評分：低至高</option>
+      <option value="title">書名</option>
+      <option value="year-desc">出版年份：新至舊</option>
+      <option value="year-asc">出版年份：舊至新</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>找不到符合條件的書，請試試其他關鍵字或類型。</div>
+  <div class="error" id="error" hidden>暫時未能載入書目資料，請稍後再試。</div>
+</main>
+<footer>評分來自各書標示的公開來源，僅供選書參考。</footer>
+
+<dialog id="detailDialog" aria-label="書籍詳情">
+  <div class="detail" id="detail"></div>
+</dialog>
+
+<script>
+"use strict";
+var books = [];
+var els = {
+  grid: document.getElementById("grid"),
+  search: document.getElementById("search"),
+  tag: document.getElementById("tagFilter"),
+  sort: document.getElementById("sort"),
+  count: document.getElementById("count"),
+  empty: document.getElementById("empty"),
+  error: document.getElementById("error"),
+  updated: document.getElementById("updated"),
+  dialog: document.getElementById("detailDialog"),
+  detail: document.getElementById("detail")
+};
+
+function esc(v) {
+  return String(v == null ? "" : v)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function normRating(b) {
+  return (typeof b.rating === "number" && b.ratingScale) ? b.rating / b.ratingScale : -1;
+}
+function ratingHtml(b) {
+  if (typeof b.rating !== "number") return "";
+  var scale = b.ratingScale ? " / " + esc(b.ratingScale) : "";
+  var src = b.ratingSource ? ' <span class="src">（' + esc(b.ratingSource) +
+    (b.ratingCount ? "，共 " + esc(b.ratingCount) + " 人評分" : "") + "）</span>" : "";
+  return '<div class="rating">★ ' + esc(b.rating) + scale + src + "</div>";
+}
+function coverHtml(b) {
+  if (b.coverUrl) {
+    return '<img class="cover" src="' + esc(b.coverUrl) + '" alt="《' + esc(b.title) +
+      '》封面" loading="lazy" onerror="coverFallback(this)">';
+  }
+  return fallbackHtml(b);
+}
+function fallbackHtml(b) {
+  return '<div class="cover-fallback"><div class="t">' + esc(b.title) +
+    '</div><div class="a">' + esc(b.author || "") + "</div></div>";
+}
+function coverFallback(img) {
+  var idx = Number(img.getAttribute("data-idx"));
+  var b = books[idx];
+  if (!b) { img.remove(); return; }
+  var wrap = document.createElement("div");
+  wrap.innerHTML = fallbackHtml(b);
+  img.replaceWith(wrap.firstChild);
+}
+window.coverFallback = coverFallback;
+
+function cardHtml(b, idx) {
+  var cover = coverHtml(b).replace('class="cover"', 'class="cover" data-idx="' + idx + '"');
+  var chips = (b.tags || []).map(function (t) {
+    return '<span class="chip">' + esc(t) + "</span>";
+  }).join("");
+  return '<button type="button" class="card" data-idx="' + idx + '">' + cover +
+    '<span class="card-body">' +
+    "<h2>" + esc(b.title) + "</h2>" +
+    (b.subtitle ? '<span class="subtitle">' + esc(b.subtitle) + "</span>" : "") +
+    '<span class="author">' + esc(b.author || "") + "</span>" +
+    ratingHtml(b) +
+    (b.ageRange ? '<span class="meta">適合年齡：' + esc(b.ageRange) + "</span>" : "") +
+    (chips ? '<span class="chips">' + chips + "</span>" : "") +
+    "</span></button>";
+}
+
+function visibleBooks() {
+  var q = els.search.value.trim().toLowerCase();
+  var tag = els.tag.value;
+  var list = books.map(function (b, i) { return { b: b, i: i }; }).filter(function (x) {
+    if (tag && (x.b.tags || []).indexOf(tag) === -1) return false;
+    if (!q) return true;
+    var hay = [x.b.title, x.b.subtitle, x.b.author, x.b.translator, x.b.publisher,
+      x.b.ageRange, (x.b.tags || []).join(" ")].join(" ").toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+  var mode = els.sort.value;
+  list.sort(function (x, y) {
+    if (mode === "rating-asc") return normRating(x.b) - normRating(y.b);
+    if (mode === "title") return String(x.b.title).localeCompare(String(y.b.title), "zh-Hant");
+    if (mode === "year-desc") return (y.b.publishYear || 0) - (x.b.publishYear || 0);
+    if (mode === "year-asc") return (x.b.publishYear || 9999) - (y.b.publishYear || 9999);
+    return normRating(y.b) - normRating(x.b);
+  });
+  return list;
+}
+
+function render() {
+  var list = visibleBooks();
+  els.grid.innerHTML = list.map(function (x) { return cardHtml(x.b, x.i); }).join("");
+  els.count.textContent = "共 " + list.length + " 本書";
+  els.empty.hidden = list.length !== 0;
+}
+
+function biblioRow(label, value) {
+  return value ? "<dt>" + esc(label) + "</dt><dd>" + esc(value) + "</dd>" : "";
+}
+function detailHtml(b, idx) {
+  var cover = coverHtml(b).replace('class="cover"', 'class="cover" data-idx="' + idx + '"');
+  var chips = (b.tags || []).map(function (t) {
+    return '<span class="chip">' + esc(t) + "</span>";
+  }).join("");
+  var outline = (b.outline || []).map(function (o) {
+    return "<li>" + esc(o) + "</li>";
+  }).join("");
+  var theories = (b.theories || []).map(function (t) {
+    return '<div class="theory"><h4>' + esc(t.name || "") + "</h4>" +
+      (t.explanation ? "<p>" + esc(t.explanation) + "</p>" : "") +
+      (t.example ? '<p class="practice"><strong>實踐例子：</strong>' + esc(t.example) + "</p>" : "") +
+      "</div>";
+  }).join("");
+  var source = (b.sourceUrl && /^https?:\/\//.test(b.sourceUrl))
+    ? '<p><a href="' + esc(b.sourceUrl) + '" target="_blank" rel="noopener noreferrer">資料來源</a></p>' : "";
+  return '<button type="button" class="close" id="closeBtn" aria-label="關閉">✕</button>' +
+    '<div class="cover-wrap">' + cover + "</div>" +
+    "<h2>" + esc(b.title) + "</h2>" +
+    (b.subtitle ? '<div class="subtitle">' + esc(b.subtitle) + "</div>" : "") +
+    ratingHtml(b) +
+    (chips ? '<div class="chips">' + chips + "</div>" : "") +
+    '<dl class="biblio">' +
+    biblioRow("作者", b.author) +
+    biblioRow("譯者", b.translator) +
+    biblioRow("出版社", b.publisher) +
+    biblioRow("出版年份", b.publishYear) +
+    biblioRow("ISBN", b.isbn) +
+    biblioRow("頁數", b.pages) +
+    biblioRow("語言", b.language) +
+    biblioRow("適合年齡", b.ageRange) +
+    "</dl>" +
+    (b.summary ? "<h3>內容簡介</h3><p>" + esc(b.summary) + "</p>" : "") +
+    (outline ? "<h3>章節大綱</h3><ol>" + outline + "</ol>" : "") +
+    (theories ? "<h3>實用理論與實踐例子</h3>" + theories : "") +
+    source;
+}
+
+function openDetail(idx) {
+  var b = books[idx];
+  if (!b) return;
+  els.detail.innerHTML = detailHtml(b, idx);
+  els.detail.scrollTop = 0;
+  document.getElementById("closeBtn").addEventListener("click", function () {
+    els.dialog.close();
+  });
+  if (typeof els.dialog.showModal === "function") els.dialog.showModal();
+  else els.dialog.setAttribute("open", "");
+}
+
+els.grid.addEventListener("click", function (e) {
+  var card = e.target.closest(".card");
+  if (card) openDetail(Number(card.getAttribute("data-idx")));
+});
+els.dialog.addEventListener("click", function (e) {
+  if (e.target === els.dialog) els.dialog.close();
+});
+["input", "change"].forEach(function (ev) {
+  els.search.addEventListener(ev, render);
+  els.tag.addEventListener(ev, render);
+  els.sort.addEventListener(ev, render);
+});
+
+fetch("data/books.json")
+  .then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  })
+  .then(function (data) {
+    books = Array.isArray(data.books) ? data.books : [];
+    if (data.generated_at) els.updated.textContent = "最後更新：" + data.generated_at;
+    var tags = [];
+    books.forEach(function (b) {
+      (b.tags || []).forEach(function (t) { if (tags.indexOf(t) === -1) tags.push(t); });
+    });
+    tags.sort(function (a, b) { return a.localeCompare(b, "zh-Hant"); });
+    els.tag.innerHTML = '<option value="">全部類型</option>' + tags.map(function (t) {
+      return '<option value="' + esc(t) + '">' + esc(t) + "</option>";
+    }).join("");
+    render();
+  })
+  .catch(function () {
+    els.error.hidden = false;
+    els.count.textContent = "";
+  });
+</script>
+</body>
+</html>
